@@ -433,6 +433,7 @@ spawn-vm rebuild="0" type="qcow2" ram="6G":
       --ram=$(echo {{ ram }}| numfmt --from=iec) \
       --network-user-mode \
       --vsock=false --pass-ssh-key=false \
+      --image-format={{ if type == "qcow2" { "qcow2" } else { "raw" } }} \
       -i ./output/**/*.{{ type }}
 
 # Runs shell check on all Bash scripts
